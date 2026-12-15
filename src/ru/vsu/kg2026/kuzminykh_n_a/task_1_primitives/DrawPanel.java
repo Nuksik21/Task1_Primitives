@@ -8,7 +8,10 @@ public class DrawPanel extends JPanel {
     }
 
     @Override
-    public void print(Graphics g) {
-        super.print(g);
+    public void paint(Graphics gr) {
+        super.paint(gr);
+        Graphics2D g = (Graphics2D) gr;
+        DrawingUtils.drawSun(g,200, 100, 50, 90, 15, Color.ORANGE);
+        DrawingUtils.drawSun(g, 400, 200, 30, 150, 31, Color.BLUE);
     }
 }
