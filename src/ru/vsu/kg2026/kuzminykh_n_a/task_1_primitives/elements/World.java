@@ -18,6 +18,8 @@ public class World {
 
     private FireBird fireBird;
 
+    private Forest forest;
+
     public int getWidth() {
         return width;
     }
@@ -55,6 +57,8 @@ public class World {
                 (int) (getWidth() * 0.40),
                 (int) (getHeight() * 0.31),
                 0.5 * (getWidth() / 1000.0));
+
+        forest = new Forest(getWidth(), getHeight());
     }
 
     public void draw(Graphics2D g) {
@@ -72,5 +76,7 @@ public class World {
         }
 
         fireBird.draw(g);
+
+        forest.draw(g);
     }
 }
