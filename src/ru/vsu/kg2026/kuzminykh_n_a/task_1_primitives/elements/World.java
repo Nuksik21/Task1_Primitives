@@ -1,6 +1,8 @@
 package ru.vsu.kg2026.kuzminykh_n_a.task_1_primitives.elements;
 
 import java.awt.*;
+import java.util.List;
+import java.util.ArrayList;
 
 public class World {
 
@@ -11,6 +13,8 @@ public class World {
     private Stars stars;
 
     private Moon moon;
+
+    private List<Cloud> clouds;
 
     public int getWidth() {
         return width;
@@ -27,6 +31,23 @@ public class World {
         stars = new Stars(getWidth(), getHeight());
 
         moon = new Moon((int) (getWidth() * 0.82), (int) (getHeight() * 0.15), (int) (getWidth() * 0.055));
+
+        clouds = new ArrayList<>();
+        clouds.add(new Cloud(
+                (int) (getWidth() * 0.15),
+                (int) (getHeight() * 0.18),
+                (int) (getWidth() * 0.09),
+                (int) (getHeight() * 0.043)));
+        clouds.add(new Cloud(
+                (int) (getWidth() * 0.45),
+                (int) (getHeight() * 0.10),
+                (int) (getWidth() * 0.12),
+                (int) (getHeight() * 0.05)));
+        clouds.add(new Cloud(
+                (int) (getWidth() * 0.65),
+                (int) (getHeight() * 0.27),
+                (int) (getWidth() * 0.10),
+                (int) (getHeight() * 0.04)));
     }
 
     public void draw(Graphics2D g) {
@@ -38,5 +59,9 @@ public class World {
         stars.draw(g);
 
         moon.draw(g);
+
+        for (Cloud c : clouds) {
+            c.draw(g);
+        }
     }
 }
