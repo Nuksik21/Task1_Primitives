@@ -13,25 +13,10 @@ public class DrawPanel extends JPanel {
         w = new World(800, 600);
     }
 
+    @Override
     protected void paintComponent(Graphics gr) {
+        super.paintComponent(gr);
         Graphics2D g = (Graphics2D) gr;
-        g.setBackground(Color.WHITE);
-        g.drawLine(0, 0, 100, 100);
         w.draw(g);
     }
-
-    /*Sun s1, s2;
-    public DrawPanel() {
-        s1 = new Sun(200, 100, 50, 90, 15, Color.ORANGE);
-        s2 = new Sun(400, 200, 30, 150, 31, Color.BLUE);
-    }
-
-    @Override
-    public void paint(Graphics gr) {
-        super.paint(gr);
-        Graphics2D g = (Graphics2D) gr;
-
-        s1.draw(g);
-        s2.draw(g);
-    }*/
 }

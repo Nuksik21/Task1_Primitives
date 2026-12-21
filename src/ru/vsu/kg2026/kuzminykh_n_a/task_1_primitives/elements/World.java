@@ -26,13 +26,9 @@ public class World {
     }
 
     public void draw(Graphics2D g) {
-        final int hor = 250;
-        g.setColor(new Color(50, 200, 250));
-        g.fillRect(0, 0, getWidth(), hor);
-
-        s.draw(g);
-
-        g.setColor(new Color(100, 180, 50));
-        g.fillRect(0, hor, getWidth(), getHeight() - hor);
+        g.setPaint(new GradientPaint(
+                0, 0, new Color(10, 15, 45),
+                0, getHeight(), new Color(45, 25, 70)));
+        g.fillRect(0, 0, getWidth(), getHeight());
     }
 }
