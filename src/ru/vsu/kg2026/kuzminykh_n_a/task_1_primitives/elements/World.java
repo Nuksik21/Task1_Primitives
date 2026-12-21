@@ -8,7 +8,9 @@ public class World {
 
     private int height;
 
-    private Sun s;
+    private Stars stars;
+
+    private Moon moon;
 
     public int getWidth() {
         return width;
@@ -22,7 +24,9 @@ public class World {
         this.width = width;
         this.height = height;
 
-        s = new Sun(getWidth() - 100, 80, 30, 45, 15, Color.ORANGE);
+        stars = new Stars(getWidth(), getHeight());
+
+        moon = new Moon((int) (getWidth() * 0.82), (int) (getHeight() * 0.15), (int) (getWidth() * 0.055));
     }
 
     public void draw(Graphics2D g) {
@@ -30,5 +34,9 @@ public class World {
                 0, 0, new Color(10, 15, 45),
                 0, getHeight(), new Color(45, 25, 70)));
         g.fillRect(0, 0, getWidth(), getHeight());
+
+        stars.draw(g);
+
+        moon.draw(g);
     }
 }
