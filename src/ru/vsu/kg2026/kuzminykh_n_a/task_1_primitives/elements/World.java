@@ -16,6 +16,8 @@ public class World {
 
     private List<Cloud> clouds;
 
+    private FireBird fireBird;
+
     public int getWidth() {
         return width;
     }
@@ -48,6 +50,11 @@ public class World {
                 (int) (getHeight() * 0.27),
                 (int) (getWidth() * 0.10),
                 (int) (getHeight() * 0.04)));
+
+        fireBird = new FireBird(
+                (int) (getWidth() * 0.40),
+                (int) (getHeight() * 0.31),
+                0.5 * (getWidth() / 1000.0));
     }
 
     public void draw(Graphics2D g) {
@@ -63,5 +70,7 @@ public class World {
         for (Cloud c : clouds) {
             c.draw(g);
         }
+
+        fireBird.draw(g);
     }
 }
