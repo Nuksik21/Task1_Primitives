@@ -1,8 +1,9 @@
 package ru.vsu.kg2026.kuzminykh_n_a.task_1_primitives.elements;
 
 import java.awt.*;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class World {
 
@@ -20,6 +21,10 @@ public class World {
 
     private Forest forest;
 
+    private Rock rock;
+
+    private Castle castle;
+
     public int getWidth() {
         return width;
     }
@@ -33,8 +38,10 @@ public class World {
         this.height = height;
 
         stars = new Stars(getWidth(), getHeight());
-
-        moon = new Moon((int) (getWidth() * 0.82), (int) (getHeight() * 0.15), (int) (getWidth() * 0.055));
+        moon = new Moon(
+                (int) (getWidth() * 0.82),
+                (int) (getHeight() * 0.15),
+                (int) (getWidth() * 0.055));
 
         clouds = new ArrayList<>();
         clouds.add(new Cloud(
@@ -56,9 +63,27 @@ public class World {
         fireBird = new FireBird(
                 (int) (getWidth() * 0.40),
                 (int) (getHeight() * 0.31),
-                0.5 * (getWidth() / 1000.0));
+                0.0005 * getWidth());
 
         forest = new Forest(getWidth(), getHeight());
+
+        rock = new Rock(
+                getWidth() / 2,
+                (int) (getHeight() * 0.74),
+                getWidth(),
+                getHeight());
+
+        Random rnd = new Random();
+        int spreadMin = (int) (0.15 * getWidth());
+        int spreadMax = (int) (0.26 * getWidth());
+        int spread = spreadMin + rnd.nextInt(spreadMax - spreadMin + 1);
+
+        castle = new Castle(
+                getWidth() / 2,
+                (int) (getHeight() * 0.60),
+                getWidth(),
+                getHeight(),
+                spread);
     }
 
     public void draw(Graphics2D g) {
@@ -68,9 +93,7 @@ public class World {
         g.fillRect(0, 0, getWidth(), getHeight());
 
         stars.draw(g);
-
         moon.draw(g);
-
         for (Cloud c : clouds) {
             c.draw(g);
         }
@@ -78,5 +101,9 @@ public class World {
         fireBird.draw(g);
 
         forest.draw(g);
+
+        rock.draw(g);
+
+        castle.draw(g);
     }
 }
