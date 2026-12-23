@@ -27,6 +27,8 @@ public class World {
 
     private Moat moat;
 
+    private Reeds reeds;
+
     public int getWidth() {
         return width;
     }
@@ -92,6 +94,19 @@ public class World {
                 (int) (getHeight() * 0.80),
                 getWidth(),
                 getHeight());
+
+        int waterW = (int) (0.76 * getWidth());
+        int waterH = (int) (0.157 * getHeight());
+        int waterY = (int) (getHeight() * 0.80) - (int) (0.043 * getHeight());
+        int waterCenterY = waterY + waterH / 2;
+
+        reeds = new Reeds(
+                getWidth() / 2,
+                waterCenterY,
+                waterW,
+                waterH,
+                getWidth(),
+                getHeight());
     }
 
     public void draw(Graphics2D g) {
@@ -115,5 +130,7 @@ public class World {
         castle.draw(g);
 
         moat.draw(g);
+
+        reeds.draw(g);
     }
 }
