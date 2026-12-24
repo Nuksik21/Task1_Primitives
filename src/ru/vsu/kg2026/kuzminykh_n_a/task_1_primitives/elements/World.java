@@ -29,6 +29,10 @@ public class World {
 
     private Reeds reeds;
 
+    private LilyPads lilyPads;
+
+    private Foreground foreground;
+
     public int getWidth() {
         return width;
     }
@@ -107,6 +111,16 @@ public class World {
                 waterH,
                 getWidth(),
                 getHeight());
+
+        lilyPads = new LilyPads(
+                getWidth() / 2,
+                waterCenterY,
+                waterW,
+                waterH,
+                getWidth(),
+                getHeight());
+
+        foreground = new Foreground(getWidth(), getHeight());
     }
 
     public void draw(Graphics2D g) {
@@ -132,5 +146,9 @@ public class World {
         moat.draw(g);
 
         reeds.draw(g);
+
+        lilyPads.draw(g);
+
+        foreground.draw(g);
     }
 }
