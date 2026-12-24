@@ -28,7 +28,6 @@ public class Reeds {
         double rx = waterW / 2.0;
         double ry = waterH / 2.0;
 
-        // Верхняя дуга овала воды: углы от π до 2π (без самых краёв)
         double startAngle = Math.PI + 0.18;
         double endAngle = 2 * Math.PI - 0.18;
         double span = endAngle - startAngle;
