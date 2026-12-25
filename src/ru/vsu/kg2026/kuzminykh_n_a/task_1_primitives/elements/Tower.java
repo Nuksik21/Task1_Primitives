@@ -2,8 +2,9 @@ package ru.vsu.kg2026.kuzminykh_n_a.task_1_primitives.elements;
 
 import java.awt.*;
 import java.awt.geom.Path2D;
+import java.util.Random;
 
-public class Tower {
+public class Tower implements Updatable {
     private final int x;
     private final int y;
     private final int tw;
@@ -13,6 +14,9 @@ public class Tower {
     private final Color wall;
     private final Color roof;
     private final Color outline;
+
+    private double phase;
+    private final double phaseSpeed;
 
     public Tower(int x, int y, int tw, int th,
                  double sceneW, double sceneH,
@@ -26,17 +30,28 @@ public class Tower {
         this.wall = wall;
         this.roof = roof;
         this.outline = outline;
+
+        Random rnd = new Random();
+        phase = rnd.nextDouble() * Math.PI * 2;
+        phaseSpeed = 2.5 + rnd.nextDouble() * 2.0; // rad/sec
+    }
+
+    @Override
+    public void update(double dt) {
+        phase += phaseSpeed * dt;
     }
 
     public void draw(Graphics2D g) {
         Color oldColor = g.getColor();
         Stroke oldStroke = g.getStroke();
 
+        // Стена
         g.setColor(wall);
         g.fillRect(x, y, tw, th);
         g.setColor(outline);
         g.drawRect(x, y, tw, th);
 
+        // Крыша
         int roofH = (int) (0.0643 * sceneH);
         Path2D roofShape = new Path2D.Double();
         roofShape.moveTo(x - 0.008 * sceneW, y);
@@ -48,6 +63,7 @@ public class Tower {
         g.setColor(outline);
         g.draw(roofShape);
 
+        // Флагшток
         int fx = x + tw / 2;
         int fy = y - roofH;
         int poleH = (int) (0.05 * sceneH);
@@ -56,16 +72,24 @@ public class Tower {
         g.drawLine(fx, fy, fx, fy - poleH);
         g.setStroke(oldStroke);
 
+        // Флаг (волнистый)
         int flagW = (int) (0.025 * sceneW);
         int flagH = (int) (0.0286 * sceneH);
-        g.setColor(new Color(180, 40, 60));
+        double topY = fy - poleH;
+        double botY = topY + flagH;
+        double wave = Math.sin(phase) * flagH * 0.18;
+        double tipX = fx + flagW;
+        double tipY = topY + flagH / 2.0 + wave;
+
         Path2D flag = new Path2D.Double();
-        flag.moveTo(fx, fy - poleH);
-        flag.lineTo(fx + flagW, fy - poleH + flagH / 2.0);
-        flag.lineTo(fx, fy - poleH + flagH);
+        flag.moveTo(fx, topY);
+        flag.quadTo(fx + flagW * 0.5, topY - wave * 0.5, tipX, tipY);
+        flag.quadTo(fx + flagW * 0.5, botY + wave * 0.5, fx, botY);
         flag.closePath();
+        g.setColor(new Color(180, 40, 60));
         g.fill(flag);
 
+        // Окна-арки
         g.setColor(new Color(255, 220, 60));
         int winW = (int) (0.01 * sceneW);
         int winH = (int) (0.02 * sceneH);

@@ -8,10 +8,50 @@ import java.awt.*;
 
 public class DrawPanel extends JPanel {
 
-    private World w = new World(ScreenConverter.WIDTH, ScreenConverter.HEIGHT);
+    private World world = new World(ScreenConverter.WIDTH, ScreenConverter.HEIGHT);
+    private final Timer timer;
+    private boolean paused;
+    private long lastTime;
 
     public DrawPanel() {
         setBackground(new Color(10, 15, 45));
+
+        timer = new Timer(40, e -> {
+            long now = System.nanoTime();
+            double dt = Math.min((now - lastTime) / 1_000_000_000.0, 0.1);
+            lastTime = now;
+            world.update(dt);
+            repaint();
+        });
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (!paused) {
+            startTimer();
+        }
+    }
+
+    @Override
+    public void removeNotify() {
+        timer.stop();
+        super.removeNotify();
+    }
+
+    private void startTimer() {
+        lastTime = System.nanoTime();
+        timer.start();
+    }
+
+    public boolean toggleAnimation() {
+        paused = !paused;
+        if (paused) {
+            timer.stop();
+        } else if (isDisplayable()) {
+            startTimer();
+        }
+        return !paused;
     }
 
     @Override
@@ -23,7 +63,7 @@ public class DrawPanel extends JPanel {
                 RenderingHints.VALUE_ANTIALIAS_ON);
 
         ScreenConverter.scale(g, getWidth(), getHeight());
-        w.draw(g);
+        world.draw(g);
 
         g.dispose();
     }

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class World {
+public class World implements Updatable {
 
     private int width;
 
@@ -33,6 +33,8 @@ public class World {
 
     private Foreground foreground;
 
+    private final List<Updatable> animated = new ArrayList<>();
+
     public int getWidth() {
         return width;
     }
@@ -56,17 +58,20 @@ public class World {
                 (int) (getWidth() * 0.15),
                 (int) (getHeight() * 0.18),
                 (int) (getWidth() * 0.09),
-                (int) (getHeight() * 0.043)));
+                (int) (getHeight() * 0.043),
+                getWidth()));
         clouds.add(new Cloud(
                 (int) (getWidth() * 0.45),
                 (int) (getHeight() * 0.10),
                 (int) (getWidth() * 0.12),
-                (int) (getHeight() * 0.05)));
+                (int) (getHeight() * 0.05),
+                getWidth()));
         clouds.add(new Cloud(
                 (int) (getWidth() * 0.65),
                 (int) (getHeight() * 0.27),
                 (int) (getWidth() * 0.10),
-                (int) (getHeight() * 0.04)));
+                (int) (getHeight() * 0.04),
+                getWidth()));
 
         fireBird = new FireBird(
                 (int) (getWidth() * 0.40),
@@ -93,15 +98,16 @@ public class World {
                 getHeight(),
                 spread);
 
+        int moatCy = (int) (getHeight() * 0.80);
         moat = new Moat(
                 getWidth() / 2,
-                (int) (getHeight() * 0.80),
+                moatCy,
                 getWidth(),
                 getHeight());
 
         int waterW = (int) (0.76 * getWidth());
         int waterH = (int) (0.157 * getHeight());
-        int waterY = (int) (getHeight() * 0.80) - (int) (0.043 * getHeight());
+        int waterY = moatCy - (int) (0.043 * getHeight());
         int waterCenterY = waterY + waterH / 2;
 
         reeds = new Reeds(
@@ -121,6 +127,16 @@ public class World {
                 getHeight());
 
         foreground = new Foreground(getWidth(), getHeight());
+
+        animated.addAll(clouds);
+        animated.add(castle);
+    }
+
+    @Override
+    public void update(double dt) {
+        for (Updatable item : animated) {
+            item.update(dt);
+        }
     }
 
     public void draw(Graphics2D g) {

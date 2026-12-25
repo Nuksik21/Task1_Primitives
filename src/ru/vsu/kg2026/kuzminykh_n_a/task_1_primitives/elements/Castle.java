@@ -2,7 +2,7 @@ package ru.vsu.kg2026.kuzminykh_n_a.task_1_primitives.elements;
 
 import java.awt.*;
 
-public class Castle {
+public class Castle implements Updatable {
     private static final Color WALL_COLOR = new Color(85, 80, 100);
     private static final Color ROOF_COLOR = new Color(95, 40, 65);
     private static final Color OUTLINE_COLOR = new Color(25, 20, 40);
@@ -41,6 +41,13 @@ public class Castle {
                 sceneW, sceneH, WALL_COLOR, ROOF_COLOR, OUTLINE_COLOR);
         centerTower = new Tower(centerX, centerTY, centerTW, centerTH,
                 sceneW, sceneH, WALL_COLOR, ROOF_COLOR, OUTLINE_COLOR);
+    }
+
+    @Override
+    public void update(double dt) {
+        leftTower.update(dt);
+        rightTower.update(dt);
+        centerTower.update(dt);
     }
 
     public void draw(Graphics2D g) {
